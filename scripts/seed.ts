@@ -14,6 +14,13 @@ async function main() {
     const hash = await bcrypt.hash(password, 12);
     await sql`insert into users (email, name, password_hash, role) values (${email}, ${process.env.ADMIN_NAME ?? "Administrador"}, ${hash}, 'admin')`;
     console.log(`✔ Administrador creado: ${email}`);
+  } else if (process.env.ADMIN_RESET_PASSWORD === "true") {
+    // Recuperación: con ADMIN_RESET_PASSWORD=true se reemplaza la contraseña por ADMIN_PASSWORD y se cierran sus sesiones.
+    const hash = await bcrypt.hash(password, 12);
+    await sql`update users set password_hash = ${hash}, active = true where id = ${existing.id}`;
+    await sql`delete from sessions where user_id = ${existing.id}`;
+    await sql`insert into activity_log (user_id, user_name, action, entity, entity_id, summary) values (${existing.id}, 'Sistema', 'editar', 'usuario', ${existing.id}, 'Contraseña de administrador restablecida desde las variables del servidor')`;
+    console.log(`✔ Contraseña del administrador ${email} restablecida. Quitá ADMIN_RESET_PASSWORD.`);
   } else console.log(`• El administrador ${email} ya existe`);
 
   const initial: { name: string; projects: { name: string; platform: string }[] }[] = [

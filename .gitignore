@@ -45,3 +45,4 @@ public/ocr/
 .env
 storage/
 backups/
+!.env.example
