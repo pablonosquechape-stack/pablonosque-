@@ -1,0 +1,23 @@
+# Opción "todo en un servidor": app + PostgreSQL + archivos en volumen persistente.
+services:
+  db:
+    image: postgres:16
+    restart: unless-stopped
+    environment:
+      POSTGRES_USER: avm
+      POSTGRES_PASSWORD: ${DB_PASSWORD:-cambiar}
+      POSTGRES_DB: avm
+    volumes: [dbdata:/var/lib/postgresql/data]
+  app:
+    build: .
+    restart: unless-stopped
+    depends_on: [db]
+    env_file: .env
+    environment:
+      DATABASE_URL: postgres://avm:${DB_PASSWORD:-cambiar}@db:5432/avm
+      STORAGE_DIR: /data/storage
+    volumes: [archivos:/data/storage]
+    ports: ["3000:3000"]
+volumes:
+  dbdata:
+  archivos:

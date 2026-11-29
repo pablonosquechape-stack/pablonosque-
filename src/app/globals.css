@@ -1,26 +1,57 @@
 @import "tailwindcss";
 
+@custom-variant dark (&:where(.dark, .dark *));
+
 :root {
-  --background: #ffffff;
-  --foreground: #171717;
+  --bg: #f4f6fa;
+  --surface: #ffffff;
+  --surface-2: #f8fafc;
+  --border: #e2e8f0;
+  --fg: #0f172a;
+  --muted: #64748b;
+  --primary: #0f2a4a;
+  --primary-fg: #ffffff;
+  --accent: #0ea5e9;
+  --sidebar: #0b1f38;
+  --sidebar-fg: #cbd5e1;
+}
+.dark {
+  --bg: #0a1220;
+  --surface: #0f1a2c;
+  --surface-2: #13203566;
+  --border: #1e2d45;
+  --fg: #e2e8f0;
+  --muted: #8ea0b8;
+  --primary: #38bdf8;
+  --primary-fg: #04111f;
+  --accent: #38bdf8;
+  --sidebar: #081424;
+  --sidebar-fg: #a9b8cc;
 }
 
 @theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
+  --color-bg: var(--bg);
+  --color-surface: var(--surface);
+  --color-surface-2: var(--surface-2);
+  --color-border: var(--border);
+  --color-fg: var(--fg);
+  --color-muted: var(--muted);
+  --color-primary: var(--primary);
+  --color-primary-fg: var(--primary-fg);
+  --color-accent: var(--accent);
+  --color-sidebar: var(--sidebar);
+  --color-sidebar-fg: var(--sidebar-fg);
+  --font-sans: var(--font-inter), ui-sans-serif, system-ui, sans-serif;
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
-  }
-}
+html, body { background: var(--bg); color: var(--fg); }
+body { font-family: var(--font-sans); -webkit-font-smoothing: antialiased; }
+* { border-color: var(--border); }
+input, select, textarea { color-scheme: light; }
+.dark input, .dark select, .dark textarea { color-scheme: dark; }
 
-body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+@media print {
+  .no-print { display: none !important; }
+  body { background: #fff !important; color: #000 !important; }
+  .print-area { box-shadow: none !important; border: 0 !important; }
 }
